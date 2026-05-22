@@ -1,0 +1,28 @@
+﻿@page "/greeting"
+
+<h3>Greeting Application</h3>
+
+<div style="margin-bottom: 20px;">
+    <label for="nameInput">Enter your name: </label>
+
+    @* Two-way data binding *@
+    <input id="nameInput"
+           @bind="UserName"
+           @bind:event="oninput"
+           placeholder="Type your name..." />
+</div>
+
+<div>
+    @* One-way data binding *@
+    <p><strong>Greeting Message:</strong> @GreetingMessage</p>
+</div>
+
+@code {
+    // State variable to hold the user's input
+    private string UserName { get; set; } = string.Empty;
+
+    // Computed property demonstrating one-way binding logic
+    private string GreetingMessage => string.IsNullOrWhiteSpace(UserName)
+        ? "Hello, Guest!"
+        : $"Hello, {UserName}!";
+}

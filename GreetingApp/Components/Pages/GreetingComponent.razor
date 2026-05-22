@@ -1,28 +1,22 @@
 ﻿@page "/greeting"
+@rendermode InteractiveServer
 
-<h3>Greeting Application</h3>
 
-<div style="margin-bottom: 20px;">
-    <label for="nameInput">Enter your name: </label>
+<h3>Greeting Component</h3>
 
-    @* Two-way data binding *@
-    <input id="nameInput"
-           @bind="UserName"
-           @bind:event="oninput"
-           placeholder="Type your name..." />
-</div>
+<input type="text"
+       value="@_name"
+       @oninput="e => _name = e.Value?.ToString() ?? string.Empty"
+       placeholder="Enter your name"
+       class="form-control mb-3" />
 
-<div>
-    @* One-way data binding *@
-    <p><strong>Greeting Message:</strong> @GreetingMessage</p>
-</div>
+<p class="alert alert-success">@GetGreeting()</p>
 
 @code {
-    // State variable to hold the user's input
-    private string UserName { get; set; } = string.Empty;
+    private string _name = "";
 
-    // Computed property demonstrating one-way binding logic
-    private string GreetingMessage => string.IsNullOrWhiteSpace(UserName)
-        ? "Hello, Guest!"
-        : $"Hello, {UserName}!";
+    private string GetGreeting() =>
+        string.IsNullOrWhiteSpace(_name)
+            ? "Hello, stranger!"
+            : $"Hello, {_name}! Welcome to Blazor.";
 }
